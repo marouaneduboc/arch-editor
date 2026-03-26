@@ -52,7 +52,7 @@ export function IconRail({ activePanel, onPanelChange, appMenuButton, className 
       {panels.map((panel) => {
         const isActive = activePanel === panel.id
         return (
-          <Tooltip key={panel.id}>
+          <Tooltip key={panel.id} delayDuration={150}>
             <TooltipTrigger asChild>
               <button
                 className={cn(
@@ -82,7 +82,7 @@ export function IconRail({ activePanel, onPanelChange, appMenuButton, className 
 
       {/* Unit Toggle */}
       {mounted && (
-        <Tooltip>
+        <Tooltip delayDuration={150}>
           <TooltipTrigger asChild>
             <button
               className="mb-1 flex h-9 w-9 items-center justify-center rounded-lg border border-border/50 bg-accent/40 text-foreground transition-all hover:bg-accent"
@@ -100,7 +100,7 @@ export function IconRail({ activePanel, onPanelChange, appMenuButton, className 
 
       {/* Theme Toggle */}
       {mounted && (
-        <Tooltip>
+        <Tooltip delayDuration={150}>
           <TooltipTrigger asChild>
             <button
               className="mb-2 flex h-9 w-9 items-center justify-center rounded-lg border border-border/50 bg-accent/40 text-foreground transition-all hover:bg-accent"

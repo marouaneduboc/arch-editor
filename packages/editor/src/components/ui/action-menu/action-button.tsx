@@ -21,7 +21,7 @@ export const ActionButton = React.forwardRef<HTMLButtonElement, ActionButtonProp
     ref,
   ) => {
     return (
-      <Tooltip>
+      <Tooltip delayDuration={150}>
         <TooltipTrigger asChild>
           <Button
             className={cn('relative h-11 w-11 transition-all', className)}

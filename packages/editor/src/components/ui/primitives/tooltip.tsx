@@ -18,13 +18,23 @@ function TooltipProvider({
   )
 }
 
-function Tooltip({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+function Tooltip({
+  delayDuration,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Root> & {
+  /**
+   * Optional hover-open delay (ms) to reduce tooltip flicker on fast mouse movement.
+   * We only use this in a few places where tooltips are noisy.
+   */
+  delayDuration?: number
+}) {
   return (
-    <TooltipProvider>
+    <TooltipProvider delayDuration={delayDuration}>
       <TooltipPrimitive.Root data-slot="tooltip" {...props} />
     </TooltipProvider>
   )
 }
+
 
 function TooltipTrigger({ ...props }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />

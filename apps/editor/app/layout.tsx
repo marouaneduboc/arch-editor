@@ -5,6 +5,14 @@ import localFont from 'next/font/local'
 import Script from 'next/script'
 import './globals.css'
 
+/**
+ * When true in development, loads react-scan + Agentation (component hover overlays).
+ * Off by default — those tools show purple boxes with labels like "primitive.div x 6" on hover.
+ */
+const enableEditorDevOverlays =
+  process.env.NODE_ENV === 'development' &&
+  process.env.NEXT_PUBLIC_ENABLE_EDITOR_DEV_OVERLAYS === 'true'
+
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
   variable: '--font-geist-sans',
@@ -32,7 +40,7 @@ export default function RootLayout({
       lang="en"
     >
       <head>
-        {process.env.NODE_ENV === 'development' && (
+        {enableEditorDevOverlays && (
           <Script
             crossOrigin="anonymous"
             src="//unpkg.com/react-scan/dist/auto.global.js"
@@ -42,7 +50,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         {children}
-        {process.env.NODE_ENV === 'development' && <Agentation />}
+        {enableEditorDevOverlays && <Agentation />}
       </body>
     </html>
   )
